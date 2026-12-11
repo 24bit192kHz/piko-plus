@@ -254,7 +254,8 @@ const T = {
   },
 };
 
-let lang = (localStorage.getItem("lang") || (navigator.languages || [navigator.language]).join(",")).toLowerCase().startsWith("ar") ? "ar" : "en";
+const stored = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+let lang = (stored("lang") || (navigator.languages || [navigator.language]).join(",")).toLowerCase().startsWith("ar") ? "ar" : "en";
 const $ = id => document.getElementById(id);
 const fmt = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? "");
 const mb = n => (n / 1048576).toFixed(0) + " " + T[lang].mb;
@@ -303,7 +304,17 @@ function render() {
       $("a_btn").href = pick.browser_download_url;
       $("a_meta").textContent = `${t.ver} ${android.tag_name.replace(/^v/, "")} · ${mb(pick.size)}`;
     }
-    $("a_files").innerHTML = android.assets.map(a => `<a href="${a.browser_download_url}">${a.name}</a> (${mb(a.size)})`).join("<br>");
+    // Built as nodes (no markup from the API), and only links to GitHub.
+    const files = $("a_files");
+    files.textContent = "";
+    android.assets.filter(a => String(a.browser_download_url).startsWith("https://github.com/")).forEach((a, i) => {
+      if (i) files.appendChild(document.createElement("br"));
+      const link = document.createElement("a");
+      link.href = a.browser_download_url;
+      link.textContent = a.name;
+      files.appendChild(link);
+      files.appendChild(document.createTextNode(` (${mb(a.size)})`));
+    });
   }
   const obt = { id: "com.twitter.android", url: "https://github.com/" + ANDROID_REPO, author: "24bit192kHz", name: "Piko Plus",
                 additionalSettings: JSON.stringify({ autoApkFilterByArch: true, apkFilterRegEx: "\\.apk$" }) };
@@ -335,7 +346,7 @@ function show(which) {
   if (which !== "desktop") history.replaceState(null, "", "#" + which);
 }
 
-$("lang").onclick = () => { lang = lang === "ar" ? "en" : "ar"; localStorage.setItem("lang", lang); render(); };
+$("lang").onclick = () => { lang = lang === "ar" ? "en" : "ar"; try { localStorage.setItem("lang", lang); } catch (e) {} render(); };
 
 (async () => {
   const forced = location.hash.slice(1);
