@@ -1,0 +1,32 @@
+{
+  "name": "Piko",
+  "identifier": "app.piko.ios.source",
+  "sourceURL": "https://24bit192khz.github.io/piko-plus/altsource.json",
+  "website": "https://24bit192khz.github.io/piko-plus",
+  "apps": [
+    {
+      "name": "Piko",
+      "bundleIdentifier": "com.atebits.Tweetie2",
+      "developerName": "piko",
+      "subtitle": "X with Piko's filters and NeoFreeBird",
+      "localizedDescription": "The rules of Piko for Android (ads, countries, muted words, unfollowed threads, withheld accounts) on iOS, next to NeoFreeBird.",
+      "iconURL": "https://24bit192khz.github.io/piko-plus/icon.png",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "buildVersion": "1.0.0+x12.50",
+          "date": "2026-12-11",
+          "localizedDescription": "X 12.50, NeoFreeBird 7.4.0, Piko 1.0.0.",
+          "downloadURL": "https://github.com/24bit192kHz/piko-ios/releases/download/ios-v1.0.0/Piko-Twitter-7.4.0-X-12.50.ipa",
+          "size": 309903987,
+          "minOSVersion": "15.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    }
+  ],
+  "news": []
+}

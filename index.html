@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Piko Plus: download</title>
+<meta name="description" content="Twitter's blue bird with Piko Plus's filters, for Android and iPhone. This page picks the right file for your device.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+  :root { --bg:#000; --card:#16181c; --line:#2f3336; --text:#e7e9ea; --dim:#8b98a5; --blue:#1d9bf0; --blue2:#1a8cd8; }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Arabic", "Noto Sans", sans-serif; }
+  main { max-width:560px; margin:0 auto; padding:28px 18px 60px; }
+  header { display:flex; align-items:center; gap:14px; }
+  header img { width:56px; height:56px; border-radius:13px; }
+  h1 { font-size:26px; margin:0; letter-spacing:-.3px; }
+  .sub { color:var(--dim); margin:2px 0 0; font-size:15px; }
+  .lang { margin-inline-start:auto; align-self:flex-start; background:none; border:1px solid var(--line);
+          color:var(--dim); border-radius:999px; padding:4px 12px; font:inherit; font-size:14px; cursor:pointer; }
+  .pitch { margin:22px 0 8px; color:var(--text); }
+  .shot { width:100%; border-radius:14px; border:1px solid var(--line); margin:10px 0 4px; display:block; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin:16px 0; }
+  .card h2 { font-size:18px; margin:0 0 4px; }
+  .card p { margin:6px 0; color:var(--dim); font-size:15px; }
+  .btn { display:block; width:100%; text-align:center; text-decoration:none; background:var(--blue); color:#fff;
+         font-weight:700; font-size:17px; padding:14px 16px; border-radius:999px; margin:12px 0 4px; border:0; cursor:pointer; }
+  .btn:active { background:var(--blue2); }
+  .btn.alt { background:transparent; color:var(--text); border:1px solid var(--line); font-weight:600; }
+  .meta { color:var(--dim); font-size:13px; text-align:center; margin:2px 0 0; }
+  ol { margin:8px 0 0; padding-inline-start:22px; color:var(--text); font-size:15px; }
+  ol li { margin:6px 0; }
+  details { margin-top:8px; }
+  summary { cursor:pointer; color:var(--blue); font-weight:600; font-size:15px; padding:4px 0; }
+  .tag { display:inline-block; font-size:12px; color:var(--blue); border:1px solid var(--blue); border-radius:999px;
+         padding:1px 8px; margin-inline-start:6px; vertical-align:2px; }
+  a { color:var(--blue); }
+  .hidden { display:none !important; }
+  footer { color:var(--dim); font-size:13px; text-align:center; margin-top:28px; }
+  footer a { color:var(--dim); }
+  code { font-size:13px; background:#0b0c0e; border:1px solid var(--line); border-radius:6px; padding:1px 5px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon.png" alt="">
+    <div>
+      <h1>Piko Plus</h1>
+      <p class="sub" data-t="tagline"></p>
+    </div>
+    <button class="lang" id="lang" type="button"></button>
+  </header>
+
+  <p class="pitch" data-t="pitch"></p>
+  <img class="shot" src="countries.avif" alt="" loading="lazy">
+
+  <!-- Android -->
+  <section id="android" class="hidden">
+    <div class="card">
+      <h2 data-t="a_title"></h2>
+      <p id="a_for"></p>
+      <a class="btn" id="a_btn" href="https://github.com/24bit192kHz/piko-android/releases/latest"></a>
+      <p class="meta" id="a_meta"></p>
+      <ol>
+        <li data-t="a_s1"></li>
+        <li data-t="a_s2"></li>
+        <li data-t="a_s3"></li>
+      </ol>
+    </div>
+    <div class="card">
+      <h2 data-t="a_up_title"></h2>
+      <p data-t="a_up"></p>
+      <a class="btn alt" id="a_obt" data-t="a_obt"></a>
+      <p class="meta" data-t="a_obt_meta"></p>
+    </div>
+    <details class="card">
+      <summary data-t="a_other"></summary>
+      <p id="a_files"></p>
+    </details>
+  </section>
+
+  <!-- iPhone / iPad -->
+  <section id="ios" class="hidden">
+    <div class="card">
+      <h2 data-t="i_title"></h2>
+      <p data-t="i_have_ss"></p>
+      <a class="btn" id="i_ss" data-t="i_ss_btn"></a>
+      <p class="meta" data-t="i_ss_meta"></p>
+      <a class="btn alt" id="i_ss_now" data-t="i_ss_now"></a>
+    </div>
+    <div class="card">
+      <h2 data-t="i_ts_title"></h2>
+      <p data-t="i_ts"></p>
+      <a class="btn alt" id="i_ts" data-t="i_ts_btn"></a>
+    </div>
+    <div class="card">
+      <h2 data-t="i_none_title"></h2>
+      <p id="i_ver"></p>
+      <ol id="i_none_new" class="hidden">
+        <li data-t="i_n27_1"></li>
+        <li data-t="i_n27_2"></li>
+        <li data-t="i_n27_3"></li>
+      </ol>
+      <ol id="i_none_old" class="hidden">
+        <li data-t="i_nold_1"></li>
+        <li data-t="i_nold_2"></li>
+        <li data-t="i_nold_3"></li>
+      </ol>
+    </div>
+    <div class="card">
+      <h2 data-t="i_auto_title"></h2>
+      <p data-t="i_auto"></p>
+      <ol>
+        <li data-t="i_auto_1"></li>
+        <li data-t="i_auto_2"></li>
+        <li data-t="i_auto_3"></li>
+      </ol>
+    </div>
+    <details class="card">
+      <summary data-t="i_other"></summary>
+      <p data-t="i_other_p"></p>
+      <a class="btn alt" id="i_ipa" data-t="i_ipa"></a>
+      <p class="meta" id="i_meta"></p>
+    </details>
+  </section>
+
+  <!-- Computer: both -->
+  <section id="desktop" class="hidden">
+    <div class="card">
+      <h2 data-t="d_title"></h2>
+      <p data-t="d_p"></p>
+      <p style="text-align:center;font-size:18px;margin:10px 0"><code id="d_url"></code></p>
+      <a class="btn alt" data-t="d_android" href="#android" onclick="show('android');return false"></a>
+      <a class="btn alt" data-t="d_ios" href="#ios" onclick="show('ios');return false"></a>
+    </div>
+  </section>
+
+  <footer>
+    <span data-t="code"></span>
+    <a href="https://github.com/24bit192kHz/piko-android">Android</a> ·
+    <a href="https://github.com/24bit192kHz/piko-ios">iOS</a> ·
+    <span data-t="based"></span> <a href="https://github.com/crimera/piko">Piko</a>,
+    <a href="https://github.com/NeoFreeBird/app">NeoFreeBird</a>
+  </footer>
+</main>
+
+<script>
+const SITE = "https://24bit192khz.github.io/piko-plus/";
+const ANDROID_REPO = "24bit192kHz/piko-android";
+const IOS_REPO = "24bit192kHz/piko-ios";
+
+const T = {
+  en: {
+    dir: "ltr", other: "العربية",
+    tagline: "Twitter, the way it was. Android and iPhone.",
+    pitch: "The blue bird and the classic look, without ads, paid partnerships or Grok. Country flags next to names, and posts from countries you choose hidden. Muted words, a download button on every post, cleaner voice notes.",
+    a_title: "Download for Android",
+    a_for: "For your phone ({abi}):",
+    a_btn: "Download Piko Plus",
+    a_s1: "Tap the button; when it finishes, open the file.",
+    a_s2: "If Android asks, allow your browser to install apps, then tap Install.",
+    a_s3: "Coming from the official X app? Uninstall it first. Piko keeps your login on every later update.",
+    a_up_title: "Updates",
+    a_up: "Piko checks for new versions by itself and offers them. For fully automatic updates, use Obtainium:",
+    a_obt: "Add to Obtainium",
+    a_obt_meta: "Obtainium picks the right file for your phone on every update.",
+    a_other: "Other files",
+    i_title: "Install on iPhone",
+    i_have_ss: "Have SideStore or AltStore? One tap adds Piko; every new version then shows up in its Updates tab.",
+    i_ss_btn: "Add to SideStore",
+    i_ss_meta: "Then: Piko → Install.",
+    i_ss_now: "Install once without the source",
+    i_ts_title: "Have TrollStore?",
+    i_ts: "Install in one tap. Installed this way it never expires; tap again to update.",
+    i_ts_btn: "Install with TrollStore",
+    i_none_title: "Have neither?",
+    i_ver_new: "Your iPhone runs iOS {v}: it can set everything up by itself, with no computer.",
+    i_ver_old: "Your iPhone runs iOS {v}: the first setup needs a computer once (about 10 minutes). After that, everything happens on the phone.",
+    i_ver_unknown: "If your iPhone runs iOS 27 or later, no computer is needed; otherwise a computer once.",
+    i_n27_1: "Install <a href=\"https://sideinstaller.net\">SideInstaller</a> and open it.",
+    i_n27_2: "Let it set up SideStore (it pairs the iPhone with itself and asks for your Apple Account).",
+    i_n27_3: "Come back here and tap <b>Add to SideStore</b>.",
+    i_nold_1: "Follow SideStore's <a href=\"https://docs.sidestore.io/docs/installation/prerequisites\">setup guide</a> on a Mac, Windows or Linux computer (free, with your Apple Account).",
+    i_nold_2: "Open SideStore on the iPhone once it is set up.",
+    i_nold_3: "Come back here and tap <b>Add to SideStore</b>.",
+    i_auto_title: "Never think about it again",
+    i_auto: "A free Apple Account signs apps for 7 days. SideStore renews them on the phone; let Shortcuts do it daily:",
+    i_auto_1: "Shortcuts → Automation → + → <b>Time of Day</b>, every day, <b>Run Immediately</b>.",
+    i_auto_2: "Add the action <b>SideStore: Refresh All Apps</b>.",
+    i_auto_3: "Done. Piko stays signed and updates appear in SideStore.",
+    i_other: "Other ways (the .ipa)",
+    i_other_p: "For any other signer (Feather, Sideloadly, …). Delete the official X app first: Piko uses the same app ID.",
+    i_ipa: "Download the .ipa",
+    d_title: "Open this page on your phone",
+    d_p: "It shows the right download for your device:",
+    d_android: "Show Android",
+    d_ios: "Show iPhone",
+    code: "Source:",
+    based: "built on",
+    mb: "MB", ver: "version",
+  },
+  ar: {
+    dir: "rtl", other: "English",
+    tagline: "تويتر كما كان، لأندرويد والآيفون.",
+    pitch: "الطائر الأزرق والشكل الكلاسيكي، دون إعلانات ولا شراكات مدفوعة ولا غروك. علم دولة كل حساب بجانب اسمه، وتُخفى منشورات الدول التي تختارها. كتم الكلمات، وزر تنزيل في كل منشور، ورسائل صوتية أنظف.",
+    a_title: "التنزيل لأندرويد",
+    a_for: "لهاتفك ({abi}):",
+    a_btn: "تنزيل بيكو بلس",
+    a_s1: "اضغط الزر، وبعد انتهاء التنزيل افتح الملف.",
+    a_s2: "إن طلب أندرويد ذلك، اسمح للمتصفح بتثبيت التطبيقات، ثم اضغط «تثبيت».",
+    a_s3: "إن كان لديك تطبيق X الرسمي فاحذفه أولًا. وبعد ذلك تُثبَّت التحديثات مع بقاء تسجيل الدخول.",
+    a_up_title: "التحديثات",
+    a_up: "بيكو يتحقق بنفسه من الإصدارات الجديدة ويعرضها عليك. وللتحديث التلقائي الكامل استخدم Obtainium:",
+    a_obt: "إضافة إلى Obtainium",
+    a_obt_meta: "يختار Obtainium الملف المناسب لهاتفك في كل تحديث.",
+    a_other: "ملفات أخرى",
+    i_title: "التثبيت على الآيفون",
+    i_have_ss: "لديك SideStore أو AltStore؟ ضغطة واحدة تضيف بيكو، ثم يظهر كل إصدار جديد في قسم التحديثات فيه.",
+    i_ss_btn: "إضافة إلى SideStore",
+    i_ss_meta: "ثم: Piko ← Install.",
+    i_ss_now: "تثبيت مرة واحدة دون المصدر",
+    i_ts_title: "لديك TrollStore؟",
+    i_ts: "تثبيت بضغطة واحدة، ولا تنتهي صلاحيته أبدًا. اضغط مرة أخرى للتحديث.",
+    i_ts_btn: "التثبيت عبر TrollStore",
+    i_none_title: "ليس لديك أيٌّ منهما؟",
+    i_ver_new: "آيفونك يعمل بنظام iOS {v}: يمكنه إعداد كل شيء بنفسه دون حاسوب.",
+    i_ver_old: "آيفونك يعمل بنظام iOS {v}: الإعداد الأول يحتاج حاسوبًا مرة واحدة (نحو 10 دقائق)، وبعدها يتم كل شيء على الهاتف.",
+    i_ver_unknown: "إن كان آيفونك يعمل بنظام iOS 27 أو أحدث فلا حاجة إلى حاسوب، وإلا فحاسوب مرة واحدة.",
+    i_n27_1: "ثبّت <a href=\"https://sideinstaller.net\">SideInstaller</a> وافتحه.",
+    i_n27_2: "دعه يُعدّ SideStore (يقرن الآيفون بنفسه ويطلب حساب آبل).",
+    i_n27_3: "ارجع إلى هذه الصفحة واضغط <b>إضافة إلى SideStore</b>.",
+    i_nold_1: "اتبع <a href=\"https://docs.sidestore.io/docs/installation/prerequisites\">شرح إعداد SideStore</a> على حاسوب ماك أو ويندوز أو لينكس (مجانًا، بحساب آبل).",
+    i_nold_2: "افتح SideStore على الآيفون بعد الإعداد.",
+    i_nold_3: "ارجع إلى هذه الصفحة واضغط <b>إضافة إلى SideStore</b>.",
+    i_auto_title: "ولا تفكر في الأمر مرة أخرى",
+    i_auto: "حساب آبل المجاني يوقّع التطبيقات لسبعة أيام، وSideStore يجددها على الهاتف. اجعل الاختصارات تفعل ذلك يوميًا:",
+    i_auto_1: "الاختصارات ← الأتمتة ← + ← <b>وقت من اليوم</b>، يوميًا، <b>تشغيل فوري</b>.",
+    i_auto_2: "أضف الإجراء <b>SideStore: Refresh All Apps</b>.",
+    i_auto_3: "انتهى. يبقى بيكو موقَّعًا، وتظهر التحديثات في SideStore.",
+    i_other: "طرق أخرى (ملف ipa.)",
+    i_other_p: "لأي أداة توقيع أخرى (Feather وSideloadly وغيرهما). احذف تطبيق X الرسمي أولًا، فبيكو يستخدم معرّف التطبيق نفسه.",
+    i_ipa: "تنزيل ملف ipa.",
+    d_title: "افتح هذه الصفحة من هاتفك",
+    d_p: "وستعرض التنزيل المناسب لجهازك:",
+    d_android: "عرض أندرويد",
+    d_ios: "عرض الآيفون",
+    code: "الشيفرة:",
+    based: "مبني على",
+    mb: "م.ب", ver: "الإصدار",
+  },
+};
+
+let lang = (localStorage.getItem("lang") || (navigator.languages || [navigator.language]).join(",")).toLowerCase().startsWith("ar") ? "ar" : "en";
+const $ = id => document.getElementById(id);
+const fmt = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? "");
+const mb = n => (n / 1048576).toFixed(0) + " " + T[lang].mb;
+
+const ua = navigator.userAgent;
+const isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+const isAndroid = /Android/i.test(ua);
+let abi = "arm64-v8a";
+let iosVersion = null;
+let android = null, ios = null, current = null;
+
+function iosVer() {
+  // Safari on iOS 26+ reports a frozen "OS 18_x"; its Version/NN token carries the real major version.
+  const os = ua.match(/OS (\d+)[_.](\d+)/);
+  const sv = ua.match(/Version\/(\d+)(?:\.(\d+))?/);
+  let v = os ? [ +os[1], +os[2] ] : null;
+  if (sv && +sv[1] >= 26 && (!v || +sv[1] > v[0])) v = [ +sv[1], +(sv[2] || 0) ];
+  return v;
+}
+
+async function androidAbi() {
+  try {
+    if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+      const h = await navigator.userAgentData.getHighEntropyValues(["architecture", "bitness"]);
+      if (h.bitness === "32") return "armeabi-v7a";
+      if (h.bitness === "64") return "arm64-v8a";
+    }
+  } catch (e) {}
+  if (/armv7|armv8l|armeabi/i.test(ua)) return "armeabi-v7a";
+  return "arm64-v8a";
+}
+
+function render() {
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = t.dir;
+  $("lang").textContent = t.other;
+  document.querySelectorAll("[data-t]").forEach(el => { const v = t[el.dataset.t]; if (v != null) el.innerHTML = v; });
+  $("a_for").textContent = fmt(t.a_for, { abi });
+  $("a_btn").textContent = t.a_btn;
+  $("d_url").textContent = SITE.replace(/^https:\/\//, "").replace(/\/$/, "");
+
+  if (android) {
+    const pick = android.assets.find(a => a.name.endsWith("-" + abi + ".apk")) || android.assets.find(a => a.name.endsWith("-universal.apk"));
+    if (pick) {
+      $("a_btn").href = pick.browser_download_url;
+      $("a_meta").textContent = `${t.ver} ${android.tag_name.replace(/^v/, "")} · ${mb(pick.size)}`;
+    }
+    $("a_files").innerHTML = android.assets.map(a => `<a href="${a.browser_download_url}">${a.name}</a> (${mb(a.size)})`).join("<br>");
+  }
+  const obt = { id: "com.twitter.android", url: "https://github.com/" + ANDROID_REPO, author: "24bit192kHz", name: "Piko Plus",
+                additionalSettings: JSON.stringify({ autoApkFilterByArch: true, apkFilterRegEx: "\\.apk$" }) };
+  $("a_obt").href = "https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/" + encodeURIComponent(JSON.stringify(obt));
+
+  const source = SITE + "altsource.json";
+  $("i_ss").href = "sidestore://source?url=" + encodeURIComponent(source);
+  if (ios) {
+    const v = ios.apps[0].versions[0];
+    $("i_ss_now").href = "sidestore://install?url=" + encodeURIComponent(v.downloadURL);
+    $("i_ts").href = "apple-magnifier://install?url=" + encodeURIComponent(v.downloadURL);
+    $("i_ipa").href = v.downloadURL;
+    $("i_meta").textContent = `${t.ver} ${v.version} · X ${v.buildVersion.split("+x")[1] || ""} · ${mb(v.size)}`;
+  }
+  if (iosVersion) {
+    const newOS = iosVersion[0] >= 27;
+    $("i_ver").textContent = fmt(newOS ? t.i_ver_new : t.i_ver_old, { v: iosVersion.join(".") });
+    $("i_none_new").classList.toggle("hidden", !newOS);
+    $("i_none_old").classList.toggle("hidden", newOS);
+  } else {
+    $("i_ver").textContent = t.i_ver_unknown;
+    $("i_none_new").classList.remove("hidden");
+    $("i_none_old").classList.remove("hidden");
+  }
+}
+
+function show(which) {
+  for (const s of ["android", "ios", "desktop"]) $(s).classList.toggle("hidden", s !== which);
+  if (which !== "desktop") history.replaceState(null, "", "#" + which);
+}
+
+$("lang").onclick = () => { lang = lang === "ar" ? "en" : "ar"; localStorage.setItem("lang", lang); render(); };
+
+(async () => {
+  const forced = location.hash.slice(1);
+  if (isIOS) iosVersion = iosVer();
+  if (isAndroid) abi = await androidAbi();
+  show(forced === "android" || forced === "ios" ? forced : isIOS ? "ios" : isAndroid ? "android" : "desktop");
+  render();
+  const [a, i] = await Promise.allSettled([
+    fetch(`https://api.github.com/repos/${ANDROID_REPO}/releases/latest`).then(r => r.ok ? r.json() : null),
+    fetch("altsource.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null),
+  ]);
+  android = a.status === "fulfilled" && a.value && a.value.assets ? a.value : null;
+  if (android) android.assets = android.assets.filter(x => x.name.endsWith(".apk") || x.name.endsWith(".mpp"));
+  ios = i.status === "fulfilled" ? i.value : null;
+  render();
+})();
+</script>
+</body>
+</html>
