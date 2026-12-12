@@ -13,6 +13,15 @@
       "iconURL": "https://24bit192khz.github.io/piko-plus/icon.png",
       "versions": [
         {
+          "version": "3.11.1.22",
+          "buildVersion": "3.11.1.22+x12.50",
+          "date": "2026-12-12",
+          "localizedDescription": "X 12.50, NeoFreeBird 7.4.2, Piko 3.11.1.22. New: optional crash reports with no personal data (Piko settings → Logging).",
+          "downloadURL": "https://github.com/24bit192kHz/piko-ios/releases/download/v3.11.1-plus.22/Piko-Twitter-7.4.2-X-12.50.ipa",
+          "size": 309446201,
+          "minOSVersion": "15.4"
+        },
+        {
           "version": "3.11.1.21",
           "buildVersion": "3.11.1.21+x12.50",
           "date": "2026-12-12",
